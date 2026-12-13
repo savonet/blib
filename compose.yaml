@@ -1,0 +1,32 @@
+name: blib
+
+services:
+  gateway:
+    image: bluenviron/mediamtx:1.21.4
+    volumes:
+      - ./gateway/mediamtx.yml:/mediamtx.yml:ro
+    environment:
+      # Addresses browsers can reach the WebRTC port at.
+      MTX_WEBRTCADDITIONALHOSTS: ${BLIB_PUBLIC_HOSTS:-127.0.0.1}
+    ports:
+      - "8189:8189/udp"
+
+  producer:
+    image: savonet/liquidsoap:rolling-release-v2.5.x
+    command: ["/srv/producer/main.liq"]
+    environment:
+      BLIB_GATEWAY: gateway
+    volumes:
+      - ./producer:/srv/producer:ro
+      # The image runs as an unprivileged user that owns this directory.
+      - media:/var/cache/liquidsoap
+
+  web:
+    build: ./web
+    ports:
+      - "${BLIB_PORT:-8080}:8080"
+    volumes:
+      - media:/var/blib:ro
+
+volumes:
+  media:
