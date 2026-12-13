@@ -1,0 +1,23 @@
+# Browsers publish and read over WebRTC; the producer reads over RTSP.
+# Publishing and reading are open until the room authority answers authMethod: http.
+logLevel: info
+
+rtsp: yes
+rtspAddress: :8554
+rtspTransports: [tcp]
+
+webrtc: yes
+webrtcAddress: :8889
+# All WebRTC sessions share one UDP port, so there is no port range to open.
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: ""
+webrtcIPsFromInterfaces: no
+webrtcTrackGatherTimeout: 10s
+
+rtmp: no
+hls: no
+srt: no
+moq: no
+
+paths:
+  all_others:
